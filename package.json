@@ -1,0 +1,51 @@
+{
+  "name": "mcp-server-bluesky",
+  "version": "0.1.0",
+  "description": "MCP server exposing Bluesky as 3 tools (search_posts, author_feed, user_profile) via the public AT Protocol AppView. No auth, no API key.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mcp-server-bluesky": "dist/main.js"
+  },
+  "main": "dist/main.js",
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/main.js",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "anthropic",
+    "bluesky",
+    "atproto",
+    "at-protocol",
+    "llm",
+    "ai",
+    "tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/richmond218/mcp-server-bluesky"
+  },
+  "homepage": "https://github.com/richmond218/mcp-server-bluesky",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
